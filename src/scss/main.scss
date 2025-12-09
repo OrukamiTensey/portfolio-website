@@ -1,0 +1,25 @@
+@use "./vars";
+@use "./mixins";
+
+@use "./typography";
+@use "./reset";
+
+@use "./components/navbar";
+@use "./components/button";
+@use "./components/top-navbar";
+@use "./components/service-card";
+@use "./components/carousel";
+@use "./components/project-card";
+@use "./components/burger-menu";
+
+@use "./pages/homepage";
+@use "./pages/about";
+@use "./pages/services";
+@use "./pages/skills";
+@use "./pages/portfolio";
+@use "./pages/contacts";
+
+.main-content {
+  background: linear-gradient(90deg, #000000, #666666);
+  padding: 5rem 2rem;
+}

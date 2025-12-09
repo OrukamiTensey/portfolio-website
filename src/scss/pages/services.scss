@@ -1,0 +1,335 @@
+.services-section {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: calc(100% + 4rem);
+    /* Compensate for main-content padding */
+    margin-left: -2rem;
+    /* Pull left to edge */
+    min-height: 100vh;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 0;
+}
+
+.services-container {
+    width: 85%;
+    height: 80vh;
+    margin-top: 15vh;
+    background-color: #1A1A1A;
+    border-top-right-radius: 40px;
+    border-bottom-right-radius: 40px;
+    box-shadow: 16px 0 0 #FFDF34;
+    /* Sharp right shadow */
+
+    display: flex;
+    flex-direction: column;
+    /* 
+       Align with "About me"
+    */
+    padding: 4rem;
+    padding-left: max(4rem, calc(50vw - 800px));
+    box-sizing: border-box;
+
+    h2 {
+        font-size: clamp(60px, 8vw, 100px);
+        font-weight: 700;
+        margin-bottom: 4rem;
+        color: #FFDF34;
+        border-left: 10px solid #FFDF34;
+        padding-left: 2rem;
+        line-height: 1;
+        text-shadow: 0 15px 4px rgba(164, 140, 16, 0.25);
+        max-width: 800px;
+    }
+
+    .services-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 4rem;
+        row-gap: 2rem;
+        width: 100%;
+        max-width: 1400px;
+
+        /* Apply smaller, equal widths */
+        .service-card {
+            width: 80%;
+        }
+
+        /* 
+           Alignment Logic:
+           Shift left cards (odd) so their internal border (at 15%)
+           aligns with the container's padding line.
+           Moved slightly right (-12%) as requested.
+        */
+        .service-card:nth-child(odd) {
+            position: relative;
+            left: -12%;
+        }
+    }
+
+    // Mobile carousel - hidden by default on desktop
+    .services-mobile {
+        display: none;
+    }
+}
+
+// Responsive breakpoints
+@media (max-width: 1400px) {
+    .services-container {
+        width: 90%;
+        padding-left: 4rem;
+
+        .services-wrapper {
+            column-gap: 2rem;
+        }
+    }
+}
+
+@media (max-width: 1100px) {
+    .services-container {
+        width: 95%;
+
+        .services-wrapper {
+            .service-card {
+                width: 90%;
+            }
+
+            .service-card:nth-child(odd) {
+                left: -8%;
+            }
+        }
+    }
+}
+
+// Mobile: Switch to carousel
+@media (max-width: 900px) {
+    .services-section {
+        width: 100%;
+        margin-left: 0;
+        min-height: auto;
+    }
+
+    .services-container {
+        width: 94%;
+        max-width: 94%;
+        height: auto;
+        margin: 0 auto;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0;
+        background-color: transparent;
+
+        h2 {
+            font-size: 42px;
+            margin-bottom: 2rem;
+            padding-left: 0;
+            border-left: none;
+            text-align: center;
+        }
+
+        // Hide desktop grid
+        .services-desktop {
+            display: none;
+        }
+
+        // Show mobile carousel
+        .services-mobile {
+            display: block;
+            width: 100%;
+        }
+    }
+
+    // ========== SERVICES CAROUSEL STYLES ==========
+    .services-carousel {
+        width: 100%;
+        position: relative;
+    }
+
+    .services-carousel-viewport {
+        overflow: hidden;
+        width: 100%;
+        touch-action: pan-y pinch-zoom;
+    }
+    .services-carousel-track {
+        padding: 0;
+    }
+    .services-carousel-track {
+        display: flex;
+        transition: transform 0.4s ease-out;
+    }
+
+    .services-slide {
+        min-width: 100%;
+        box-sizing: border-box;
+        padding: 0 0.5rem;
+        
+    }
+
+    // Mobile card design based on Figma
+    .service-card-mobile {
+        background-color: #1A1A1A;
+        border-radius: 15px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        min-height: 380px;
+
+        .card-header {
+            height: 70px;
+            background-color: #5C5C5C;
+        }
+
+        // Yellow line after header
+        .card-divider-top {
+            height: 4px;
+            background-color: #FFDF34;
+            width: 100%;
+        }
+
+        .card-body {
+            padding: 1.5rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            text-align: center;
+            flex: 1;
+
+            h3 {
+                color: #FFFFFF;
+                font-size: 1.5rem;
+                font-weight: 700;
+                margin: 0;
+            }
+
+            p {
+                color: #BBBBBB;
+                font-size: 1rem;
+                line-height: 1.6;
+                margin: 0;
+            }
+        }
+
+        // Yellow line at bottom
+        .card-divider-bottom {
+            height: 4px;
+            background-color: #FFDF34;
+            width: 100%;
+            margin-top: auto;
+        }
+    }
+
+    // Carousel Controls
+    .services-carousel-controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 1.5rem;
+        padding: 0 0.5rem;
+    }
+
+    .services-dots {
+        display: flex;
+        gap: 0.5rem;
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #6B6969;
+            cursor: pointer;
+            transition: background-color 0.3s;
+
+            &.active {
+                background-color: #FFFFFF;
+            }
+        }
+    }
+
+    .services-arrows {
+        display: flex;
+        gap: 0.5rem;
+
+        .services-arrow {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #6B6969;
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.3s, background-color 0.3s;
+            position: relative;
+
+            // Arrow icon
+            &::before {
+                content: '';
+                display: block;
+                width: 10px;
+                height: 10px;
+                border-top: 2px solid #6B6969;
+                border-right: 2px solid #6B6969;
+                transition: border-color 0.3s;
+            }
+
+            &.prev::before {
+                transform: rotate(-135deg);
+                margin-left: 4px;
+            }
+
+            &.next::before {
+                transform: rotate(45deg);
+                margin-right: 4px;
+            }
+
+            // Active/hover state - yellow
+            &.next {
+                border-color: #FFDF34;
+
+                &::before {
+                    border-color: #FFDF34;
+                }
+            }
+
+            &:hover {
+                border-color: #FFDF34;
+
+                &::before {
+                    border-color: #FFDF34;
+                }
+            }
+        }
+    }
+}
+
+// Even smaller screens
+@media (max-width: 480px) {
+    .services-container {
+        padding: 0;
+
+        h2 {
+            font-size: 36px;
+            margin-bottom: 1.5rem;
+        }
+    }
+
+    .service-card-mobile {
+        .card-header {
+            height: 60px;
+        }
+
+        .card-body {
+            padding: 1.2rem;
+
+            h3 {
+                font-size: 1.2rem;
+            }
+
+            p {
+                font-size: 0.9rem;
+            }
+        }
+    }
+}

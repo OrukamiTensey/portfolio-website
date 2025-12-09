@@ -1,0 +1,32 @@
+@use "./vars" as v;
+
+h1 {
+    font-family: v.$font-main;
+    font-weight: v.$fw-semibold;
+    font-size: v.$font-h1;
+    color: v.$color-white;
+}
+
+.h1-home { // для першої вкладки
+    font-size: v.$font-h1-home;
+}
+
+h2 {
+    font-family: v.$font-main;
+    font-weight: v.$fw-semibold;
+    font-size: v.$font-h2;
+    color: v.$color-white;
+}
+
+p {
+    font-family: v.$font-main;
+    font-size: v.$font-text;
+    color: v.$color-white;
+}
+
+.nav-text {
+    font-family: v.$font-main;
+    font-size: v.$font-nav;
+    font-weight: v.$fw-regular;
+    color: v.$color-white;
+}

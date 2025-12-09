@@ -1,0 +1,116 @@
+// Footer Styles
+.footer-section {
+    background-color: #1A1A1A; // Darker than site background
+    padding: 4rem 0 0 0; // Only top padding, no side or bottom padding
+    margin-top: 5rem;
+}
+
+.footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem; // Horizontal padding for content
+}
+
+.footer-top {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid #333;
+}
+
+.footer-column {
+    h3 {
+        color: #FFFFFF; // White for important text
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+    }
+
+    .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+
+        img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+
+        a {
+            color: #CCCCCC; // Light gray for secondary text
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+
+            &:hover {
+                color: #FFDF34;
+            }
+        }
+    }
+
+    .footer-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+
+        a {
+            color: #CCCCCC; // Light gray for secondary text
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+
+            &:hover {
+                color: #FFDF34;
+                padding-left: 5px;
+            }
+        }
+    }
+
+    .footer-socials {
+        display: flex;
+        gap: 1.5rem;
+
+        a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #2A2A2A;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+
+            img {
+                width: 20px;
+                height: 20px;
+                object-fit: contain;
+            }
+
+            &:hover {
+                background-color: #FFDF34;
+                transform: translateY(-3px);
+            }
+        }
+    }
+}
+
+.footer-bottom {
+    padding: 2rem 0; // Top and bottom padding only
+    text-align: center;
+
+    p {
+        color: #CCCCCC; // Light gray for secondary text
+        font-size: 0.9rem;
+    }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+    .footer-top {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}

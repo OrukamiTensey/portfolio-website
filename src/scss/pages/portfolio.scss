@@ -1,0 +1,298 @@
+// Portfolio Styles
+.portfolio-section {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 0;
+
+    // Text/Header container
+    .portfolio-header {
+        width: 100%;
+        padding-left: max(4rem, calc(50vw - 800px));
+        padding-right: 4rem;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 2rem; // Space between title block and grid
+    }
+
+    h2 {
+        font-size: clamp(60px, 8vw, 100px);
+        font-weight: 700;
+        margin-bottom: 0px; // Removed bottom margin from H2 to control spacing via subtitle margin
+        color: #FFDF34;
+        border-left: 10px solid #FFDF34;
+        padding-left: 2rem;
+        line-height: 1;
+        text-shadow: 0 15px 4px rgba(164, 140, 16, 0.25);
+    }
+
+    .portfolio-subtitle {
+        color: #FFFFFF;
+        font-size: 2rem;
+        font-family: sans-serif;
+        margin-left: 2rem;
+        margin-top: 5rem; // Increased gap from 3rem
+        padding-left: 10px;
+    }
+
+    // Grid container
+    .portfolio-grid-container {
+        width: 100%;
+        display: flex;
+        justify-content: center; // Center the grid if it doesnt take full width
+        padding: 0 2rem; // Small side padding
+        box-sizing: border-box;
+    }
+
+    .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 50px; // Increased gap from 30px
+        width: 100%; // Takes full width of parent
+        max-width: 1800px;
+    }
+}
+
+// Responsive breakpoints - OUTSIDE .portfolio-section for proper cascade
+@media (max-width: 1500px) {
+    .portfolio-section .portfolio-grid {
+        gap: 40px;
+        max-width: 1500px;
+    }
+}
+
+@media (max-width: 1300px) {
+    .portfolio-section .portfolio-header {
+        padding-left: 4rem;
+    }
+
+    .portfolio-section .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 30px;
+        max-width: 1300px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .portfolio-section .portfolio-header {
+        padding-left: 2rem;
+    }
+
+    .portfolio-section .portfolio-grid-container {
+        padding: 0 1rem;
+    }
+
+    .portfolio-section .portfolio-grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 900px) {
+    .portfolio-section {
+        min-height: auto;
+
+        h2 {
+            font-size: 42px;
+            padding-left: 0;
+            border-left: none;
+            text-align: center;
+        }
+
+        .portfolio-header {
+            padding: 0;
+            width: 94%;
+            margin: 0 auto 1.5rem auto;
+        }
+
+        .portfolio-subtitle {
+            text-align: center;
+            margin-left: 0;
+            margin-top: 1rem;
+            font-size: 1.3rem;
+            padding-left: 0;
+        }
+
+        // Hide desktop grid
+        .portfolio-desktop {
+            display: none;
+        }
+
+        // Show mobile carousel
+        .portfolio-mobile {
+            display: block;
+            width: 94%;
+            margin: 0 auto;
+        }
+    }
+
+    // ========== PORTFOLIO CAROUSEL STYLES ==========
+    .portfolio-carousel {
+        width: 100%;
+        position: relative;
+    }
+
+    .portfolio-carousel-viewport {
+        overflow: hidden;
+        width: 100%;
+        touch-action: pan-y pinch-zoom;
+    }
+
+    .portfolio-carousel-track {
+        display: flex;
+        transition: transform 0.4s ease-out;
+    }
+
+    .portfolio-slide {
+        min-width: 100%;
+        box-sizing: border-box;
+        position: relative;
+        border-radius: 15px;
+        overflow: hidden;
+
+        img {
+            width: 100%;
+            aspect-ratio: 1 / 1.5;
+            object-fit: cover;
+            display: block;
+        }
+
+        // Mobile overlay at bottom of card
+        .card-overlay-mobile {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.7) 70%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.2rem;
+            box-sizing: border-box;
+
+            h3 {
+                color: #FFFFFF;
+                font-size: 1.3rem;
+                font-weight: 700;
+                margin: 0 0 0.4rem 0;
+            }
+
+            p {
+                color: #CCCCCC;
+                font-size: 0.9rem;
+                line-height: 1.4;
+                margin: 0 0 0.8rem 0;
+            }
+
+            .overlay-btn {
+                display: inline-flex;
+                align-items: center;
+                background-color: #FFDF34;
+                color: #000;
+                text-decoration: none;
+                padding: 0.5rem 1rem;
+                border-radius: 20px;
+                font-weight: 600;
+                font-size: 0.85rem;
+                width: fit-content;
+
+                span {
+                    margin-left: 5px;
+                }
+            }
+        }
+    }
+
+    // Carousel Controls
+    .portfolio-carousel-controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 1.5rem;
+    }
+
+    .portfolio-dots {
+        display: flex;
+        gap: 0.5rem;
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #6B6969;
+            cursor: pointer;
+            transition: background-color 0.3s;
+
+            &.active {
+                background-color: #FFFFFF;
+            }
+        }
+    }
+
+    .portfolio-arrows {
+        display: flex;
+        gap: 0.5rem;
+
+        .portfolio-arrow {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #6B6969;
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.3s, background-color 0.3s;
+            position: relative;
+
+            // Arrow icon
+            &::before {
+                content: '';
+                display: block;
+                width: 10px;
+                height: 10px;
+                border-top: 2px solid #6B6969;
+                border-right: 2px solid #6B6969;
+                transition: border-color 0.3s;
+            }
+
+            &.prev::before {
+                transform: rotate(-135deg);
+                margin-left: 4px;
+            }
+
+            &.next::before {
+                transform: rotate(45deg);
+                margin-right: 4px;
+            }
+
+            // Active/hover state - yellow
+            &.next {
+                border-color: #FFDF34;
+
+                &::before {
+                    border-color: #FFDF34;
+                }
+            }
+
+            &:hover {
+                border-color: #FFDF34;
+
+                &::before {
+                    border-color: #FFDF34;
+                }
+            }
+        }
+    }
+}
+
+// Hide mobile carousel on desktop
+.portfolio-mobile {
+    display: none;
+}

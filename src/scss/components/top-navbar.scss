@@ -1,0 +1,60 @@
+@use "../vars" as v;
+
+.top-nav {
+    position: fixed;
+    top: -100px;
+    left: 0;
+    width: 100%;
+    background-color: v.$color-dark;
+    color: white;
+    z-index: 999;
+    transition: top 0.3s ease;
+    padding: 1.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .logo {
+        height: 50px;
+        width: auto;
+
+        a {
+            display: block;
+            height: 100%;
+        }
+
+        img {
+            height: 100%;
+            width: auto;
+            object-fit: contain;
+        }
+    }
+
+    nav ul {
+        display: flex;
+        justify-content: center;
+        gap: 3rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        li a {
+            text-decoration: none;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: color 0.2s;
+
+            &:hover {
+                color: #FFDF34;
+            }
+        }
+    }
+}
+
+// Hide top-navbar on mobile
+@media (max-width: 768px) {
+    .top-nav {
+        display: none !important;
+    }
+}

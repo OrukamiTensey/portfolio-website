@@ -1,0 +1,118 @@
+.project-card {
+    background-color: #1A1A1A;
+    border-radius: 20px;
+    height: 400px; // Increased height
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+    border: 1px solid #333;
+    overflow: hidden; // Ensure image doesn't overflow rounded corners
+    position: relative; // Needed for absolute positioning of overlay
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block; // Remove inline spacing
+        transition: transform 0.3s ease;
+    }
+
+    // Overlay styles
+    .card-overlay {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 90%;
+        height: 100%;
+        background-color: rgba(52, 51, 51, 0.72); // #343333 with 72% opacity
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 2rem;
+        box-sizing: border-box;
+        transform: translateX(100%); // Initially hidden to the right
+        transition: transform 0.4s ease-in-out;
+        z-index: 2;
+
+        h3 {
+            color: #FFFFFF;
+            font-size: 2rem; // Increased from 1.5rem
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        p {
+            color: #CCCCCC;
+            font-size: 1.2rem; // Increased from 1rem
+            margin-bottom: 2rem;
+            line-height: 1.4;
+        }
+
+        .tech-section {
+            margin-bottom: 2rem;
+
+            h4 {
+                color: #FFFFFF;
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+                font-weight: 600;
+            }
+
+            .tech-icons {
+                display: flex;
+                gap: 15px;
+
+                img {
+                    width: 40px;
+                    height: 40px;
+                    object-fit: contain;
+                    transition: transform 0.2s;
+
+                    &:hover {
+                        transform: scale(1.1);
+                    }
+                }
+            }
+        }
+
+        .overlay-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #FFDF34;
+            color: #000;
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 30px; // Rounded corners
+            font-weight: 600;
+            width: fit-content;
+            transition: background-color 0.2s ease;
+
+            span {
+                margin-left: 8px;
+                font-size: 1.2rem;
+            }
+
+            &:hover {
+                background-color: lighten(#FFDF34, 10%);
+            }
+        }
+    }
+
+    &:hover {
+        transform: translateY(-5px);
+        border-color: #FFDF34;
+
+        .card-overlay {
+            transform: translateX(0); // Slide in to normal position
+        }
+
+        // Optional: slight scale for image behind
+        img {
+            transform: scale(1.05);
+        }
+    }
+}

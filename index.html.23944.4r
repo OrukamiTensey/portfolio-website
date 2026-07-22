@@ -1,0 +1,235 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+
+    <!-- SCSS entry -->
+    <link rel="stylesheet" href="/WEB_3C.b10d73a7.css">
+</head>
+
+<body>
+    <section class="hero-wrapper">
+        <!-- ============= LEFT SIDE NAV FOR HERO SECTION ============= -->
+        <aside class="navbar">
+            <div class="navbar__top">
+                <div class="logo">
+                    <img src="/logo.648f5d62.jpg" alt="Logo">
+                </div>
+
+                <div class="username">DENYS SHELIAG</div>
+            </div>
+
+            <nav class="navbar__links">
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#skills">Skills</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#contacts">Contacts</a>
+            </nav>
+
+            <div class="navbar__bottom">
+                <div class="follow-text">Follow me</div>
+
+                <div class="socials">
+                    <img src="/instagram.92dec1fb.png">
+                    <img src="/facebook.87972e77.png">
+                    <img src="/tiktok.c231f8a0.png">
+                    <img src="/telegram.4d2aada6.png">
+                </div>
+            </div>
+        </aside>
+
+
+        <!-- ============= HERO SECTION ============= -->
+        <header id="hero" class="section hero-section" style="background: url(&quot;hero.61fef799.jpg&quot;) center / cover no-repeat">
+            <div class="hero-content">
+                <p class="hero-subtitle">Hello</p>
+                <h1>I'm Denys Sheliag</h1>
+                <p class="hero-description">A Front end Developer</p>
+                <a href="#" class="hero-button">Download my CV</a>
+            </div>
+        </header>
+    </section>
+
+    <!-- ============= TOP NAV FOR OTHER SECTIONS ============= -->
+    <header id="topNav" class="top-nav">
+        <div class="logo">
+            <a href="#hero">
+                <img src="/logo.648f5d62.jpg" alt="Logo">
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#about">About me</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#contacts">Contacts</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="main-content">
+
+        <!-- About Section -->
+        <section id="about" class="section about-section">
+            <div class="about-wrapper">
+                <!-- Ліва частина з текстом -->
+                <div class="about-text">
+                    <h2>About Me</h2>
+                    <p class="subtitle">I Am A <span class="highlight">Coder</span></p>
+                    <p class="description">
+                        My name is Denys Sheliag. I am a front end developer who focuses on writing clean, elegant and
+                        efficient code. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                        incididunt ut labore et dolore magna aliqua.
+                    </p>
+                    <div class="contact-buttons">
+                        <a href="tel:+380636739855" class="contact-btn">Phone<br><span class="contact-info">+38(063)673-98-55</span></a>
+                        <a href="mailto:orukamitensey@gmail.com" class="contact-btn">Gmail<br><span class="contact-info">orukamitensey@gmail.com</span></a>
+                    </div>
+                </div>
+
+                <!-- Права частина з фото -->
+                <div class="about-photo">
+                    <img src="/me.c17facf7.jpg" alt="My Photo">
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- ============= SERVICES SECTION ============= -->
+        <section id="services" class="section services-section">
+            <div class="services-container">
+                <h2>Services</h2>
+                <div class="services-wrapper">
+                    <!-- Card 1 -->
+                    <article class="service-card">
+                        <div class="card-left"></div>
+                        <div class="card-middle">
+                            <h3>Web Development</h3>
+                            <p>Building fast, responsive, and secure websites tailored to your needs.</p>
+                        </div>
+                        <div class="card-right"></div>
+                    </article>
+
+                    <!-- Card 2 -->
+                    <article class="service-card">
+                        <div class="card-left"></div>
+                        <div class="card-middle">
+                            <h3>UI/UX Design</h3>
+                            <p>Creating intuitive and user-friendly interfaces that drive engagement.</p>
+                        </div>
+                        <div class="card-right"></div>
+                    </article>
+
+                    <!-- Card 3 -->
+                    <article class="service-card">
+                        <div class="card-left"></div>
+                        <div class="card-middle">
+                            <h3>Marketing Strategy</h3>
+                            <p>Developing effective strategies to grow your brand reach and audience.</p>
+                        </div>
+                        <div class="card-right"></div>
+                    </article>
+
+                    <!-- Card 4 -->
+                    <article class="service-card">
+                        <div class="card-left"></div>
+                        <div class="card-middle">
+                            <h3>Design Research</h3>
+                            <p>In-depth research to inform design decisions and solve user problems.</p>
+                        </div>
+                        <div class="card-right"></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ============= SKILLS SECTION ============= -->
+        <section id="skills" class="section skills-section">
+            <div class="skills-container">
+                <!-- Left Side: Title + Carousel -->
+                <div class="skills-left">
+                    <h2>Skills</h2>
+
+                    <div class="skills-carousel-container">
+                        <div class="carousel-viewport">
+                            <div class="carousel-track" id="skillsTrack">
+                                <!-- 6 Slides -->
+                                <div class="carousel-slide">
+                                    <img src="/portfolio1.4449a8a2.png" alt="Skill 1">
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="/portfolio2.0e89af3e.png" alt="Skill 2">
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="/portfolio3.99c752d0.png" alt="Skill 3">
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="/portfolio4.41c72419.png" alt="Skill 4">
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="/portfolio5.9a91ec97.png" alt="Skill 5">
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="/portfolio6.517f8129.png" alt="Skill 6">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-controls">
+                            <button id="prevBtn" class="nav-arrow prev" aria-label="Previous Slide"></button>
+
+                            <div class="carousel-dots" id="skillsDots">
+                                <!-- Dots will be generated by JS or static -->
+                                <span class="dot active" data-index="0"></span>
+                                <span class="dot" data-index="1"></span>
+                                <span class="dot" data-index="2"></span>
+                                <span class="dot" data-index="3"></span>
+                                <span class="dot" data-index="4"></span>
+                                <span class="dot" data-index="5"></span>
+                            </div>
+
+                            <button id="nextBtn" class="nav-arrow next" aria-label="Next Slide"></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Big Block -->
+                <div class="skills-right">
+                    <!-- Content for right block can go here -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ============= PORTFOLIO SECTION ============= -->
+        <section id="portfolio" class="section portfolio-section">
+            <h2>Portfolio</h2>
+
+            <div class="portfolio-grid">
+                <article class="project-item">Project 1</article>
+                <article class="project-item">Project 2</article>
+                <article class="project-item">Project 3</article>
+                <article class="project-item">Project 4</article>
+                <article class="project-item">Project 5</article>
+                <article class="project-item">Project 6</article>
+            </div>
+        </section>
+
+
+        <!-- ============= CONTACTS SECTION ============= -->
+        <section id="contacts" class="section contacts-section">
+            <h2>Contacts</h2>
+            <p>Email: test@gmail.com</p>
+            <p>Phone: +000 00 000 0000</p>
+        </section>
+
+
+        <script src="/WEB_3C.09c24910.js"></script>
+    </section>
+
+
+<script src="/WEB_3C.3464ddca.js"></script></body></html>

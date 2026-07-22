@@ -36,3 +36,24 @@ portfolio-website/
 ├── js/                 # Скрипти JavaScript
 ├── index.html          # Головна сторінка
 └── README.md
+```
+## Як запустити проєкт локально
+
+### Передумови
+* Встановлений [Node.js](https://nodejs.org/) (версія 16+)
+
+### Кроки для запуску:
+1. **Клонувати репозиторій:**
+   ```bash
+   git clone [https://github.com/OrukamiTensey/portfolio-website.git](https://github.com/OrukamiTensey/portfolio-website.git)
+   cd portfolio-website
+   ```
+2. Встановити залежності:
+   ```bash
+   npm install
+   ```
+3. Запустити сервер розробки (Parcel):
+   ```bash
+   npm run dev
+   ```
+4. Відкрити у браузері адреси http://localhost:1234
